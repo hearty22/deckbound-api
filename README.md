@@ -4,7 +4,7 @@
 
 Fastify + TypeScript API for **Deckbound**, the poker roguelite where the deck is your life.
 
-Current scope: health check and a shared-engine smoke endpoint. Sessions, run submission, replay validation, and leaderboard come next.
+Current scope: health check, engine smoke endpoint, and a deterministic run demo. Sessions, run submission, replay validation, and leaderboard come next.
 
 ## Endpoints
 
@@ -12,6 +12,7 @@ Current scope: health check and a shared-engine smoke endpoint. Sessions, run su
 | ------ | ------------- | ----------------------------------------------------- |
 | GET    | `/api/health` | Service status                                        |
 | GET    | `/api/engine` | Evaluates a deterministic hand with the shared engine |
+| GET    | `/api/run`    | Starts a deterministic run and returns the first hand |
 
 ## Stack
 
@@ -25,7 +26,7 @@ Current scope: health check and a shared-engine smoke endpoint. Sessions, run su
 ## Engine dependency
 
 ```json
-"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.1.0"
+"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.2.0"
 ```
 
 The API replays runs with the same engine the client uses.

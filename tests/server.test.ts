@@ -32,9 +32,28 @@ describe("GET /api/engine", () => {
       rank: string;
       damage: number;
     };
-    expect(body.version).toBe("0.1.0");
+    expect(body.version).toBe("0.2.0");
     expect(body.hand).toHaveLength(5);
     expect(typeof body.rank).toBe("string");
     expect(body.damage).toBeGreaterThan(0);
+  });
+});
+
+describe("GET /api/run", () => {
+  it("starts a deterministic run with a combat hand", async () => {
+    app = buildServer();
+    const response = await app.inject({ method: "GET", url: "/api/run" });
+
+    expect(response.statusCode).toBe(200);
+    const body = response.json() as {
+      summary: { status: string; roomName: string; deckSize: number };
+      enemy: { id: string };
+      hand: unknown[];
+    };
+    expect(body.summary.status).toBe("active");
+    expect(body.summary.roomName).toBe("Lobby");
+    expect(body.summary.deckSize).toBe(20);
+    expect(body.enemy.id).toBe("intern");
+    expect(body.hand).toHaveLength(5);
   });
 });
