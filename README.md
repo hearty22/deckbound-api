@@ -1,5 +1,7 @@
 # Deckbound API
 
+[![CI](https://github.com/hearty22/deckbound-api/actions/workflows/ci.yml/badge.svg)](https://github.com/hearty22/deckbound-api/actions/workflows/ci.yml)
+
 Fastify + TypeScript API for **Deckbound**, the poker roguelite where the deck is your life.
 
 Current scope: health check and a shared-engine smoke endpoint. Sessions, run submission, replay validation, and leaderboard come next.
