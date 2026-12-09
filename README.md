@@ -51,7 +51,7 @@ docker run -d --name deckbound-postgres \
 ```bash
 DATABASE_URL=postgres://postgres:deckbound@localhost:55432/deckbound
 JWT_SECRET=local-dev-secret-change-me
-CORS_ORIGIN=http://localhost:5173,http://localhost:4175,https://deckbound-game.netlify.app
+CORS_ORIGIN=http://localhost:5173,http://localhost:4175,https://deckbound-game.vercel.app
 ```
 
 Apply migrations:
