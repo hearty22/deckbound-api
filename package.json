@@ -1,0 +1,51 @@
+{
+  "name": "@hearty22/deckbound-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deckbound API: sessions, run replay validation, and leaderboard.",
+  "author": "Facundo Escalante",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hearty22/deckbound-api.git"
+  },
+  "homepage": "https://github.com/hearty22/deckbound-api#readme",
+  "bugs": {
+    "url": "https://github.com/hearty22/deckbound-api/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@12.21.0",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsup",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.4.3",
+    "@fastify/jwt": "^10.2.9",
+    "@fastify/rate-limit": "^11.3.0",
+    "@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.1.0",
+    "fastify": "^5.12.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}
