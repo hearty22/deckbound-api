@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/hearty22/deckbound-api/actions/workflows/ci.yml/badge.svg)](https://github.com/hearty22/deckbound-api/actions/workflows/ci.yml)
 
-Fastify + TypeScript API for **Deckbound**, the poker roguelite where the deck is your life.
+Fastify + TypeScript API for **Deckbound**, the blackjack roguelite where the deck is your life.
 
 The API owns sessions, run submission, replay validation, and the leaderboard. It never trusts the score sent by the client: it replays the run log with the same engine version and rejects any mismatch.
 
@@ -11,7 +11,7 @@ The API owns sessions, run submission, replay validation, and the leaderboard. I
 | Method | Path               | Description                                           |
 | ------ | ------------------ | ----------------------------------------------------- |
 | GET    | `/api/health`      | Service and database status                           |
-| GET    | `/api/engine`      | Evaluates a deterministic hand with the shared engine |
+| GET    | `/api/engine`      | Deals a deterministic blackjack hand with the shared engine |
 | GET    | `/api/run`         | Starts a deterministic run and returns the first hand |
 | POST   | `/api/session`     | Creates or reuses a player and returns a JWT          |
 | POST   | `/api/runs`        | Submits a finished run for replay and storage         |
@@ -30,7 +30,7 @@ The API owns sessions, run submission, replay validation, and the leaderboard. I
 ## Engine dependency
 
 ```json
-"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.6.0"
+"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.7.0"
 ```
 
 ## Database

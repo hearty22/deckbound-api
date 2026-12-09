@@ -6,9 +6,12 @@ import {
   ENGINE_VERSION,
   getEvent,
   getNextRooms,
-  playRunHand,
+  handValue,
+  hitRun,
+  nextRoundRun,
   retreatRun,
   startRoom,
+  standRun,
   buyShopItem,
   claimReward,
   useRest,
@@ -76,9 +79,21 @@ export function recordAutoRun(seed: string, maxSteps = 300): { log: RunLog; run:
         run = retreatRun(run);
         continue;
       }
-      const cardIds = run.currentCombat.hand.map((card) => card.id);
-      actions.push({ type: "play", cardIds });
-      run = playRunHand(run, cardIds);
+      const combat = run.currentCombat;
+      if (combat.roundPhase === "resolved") {
+        actions.push({ type: "deal" });
+        run = nextRoundRun(run);
+        continue;
+      }
+      const total = handValue(combat.hand).total;
+      const canHit = combat.drawPile.length + combat.discardPile.length > 0;
+      if (total < 17 && canHit) {
+        actions.push({ type: "hit" });
+        run = hitRun(run);
+      } else {
+        actions.push({ type: "stand" });
+        run = standRun(run);
+      }
       continue;
     }
 

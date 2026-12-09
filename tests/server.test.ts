@@ -46,19 +46,19 @@ describe("GET /api/health", () => {
 });
 
 describe("GET /api/engine", () => {
-  it("evaluates a deterministic hand with the shared engine", async () => {
+  it("deals a deterministic blackjack hand with the shared engine", async () => {
     const response = await app!.inject({ method: "GET", url: "/api/engine" });
 
     expect(response.statusCode).toBe(200);
     const body = response.json() as {
       version: string;
       hand: unknown[];
-      rank: string;
+      total: number;
       damage: number;
     };
     expect(body.version).toBe(ENGINE_VERSION);
-    expect(body.hand).toHaveLength(5);
-    expect(typeof body.rank).toBe("string");
+    expect(body.hand).toHaveLength(2);
+    expect(typeof body.total).toBe("number");
     expect(body.damage).toBeGreaterThan(0);
   });
 });
@@ -77,7 +77,7 @@ describe("GET /api/run", () => {
     expect(body.summary.roomName).toBe("Lobby");
     expect(body.summary.deckSize).toBe(24);
     expect(body.enemy.id).toBe("intern");
-    expect(body.hand).toHaveLength(5);
+    expect(body.hand).toHaveLength(2);
   });
 });
 
@@ -177,7 +177,7 @@ describe("POST /api/runs", () => {
           version: 1,
           seed: "invalid-api-run",
           engineVersion: ENGINE_VERSION,
-          actions: [{ type: "enter" }, { type: "play", cardIds: ["missing-card"] }],
+          actions: [{ type: "enter" }, { type: "mulligan" }, { type: "mulligan" }, { type: "mulligan" }],
         },
         score: 1,
       },
