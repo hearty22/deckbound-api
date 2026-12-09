@@ -109,7 +109,9 @@ The API:
 
 ## Deploy
 
-Vercel detects `api/[...path].ts` and wraps the Fastify instance. Required environment variables:
+**Production:** [deckbound-api.vercel.app](https://deckbound-api.vercel.app)
+
+Vercel detects `api/[...path].ts` and wraps the Fastify instance. The API project is deployed with the Vercel CLI. Required environment variables:
 
 - `DATABASE_URL`: Neon pooled connection string.
 - `JWT_SECRET`: a long random string.
