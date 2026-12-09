@@ -32,7 +32,7 @@ describe("GET /api/engine", () => {
       rank: string;
       damage: number;
     };
-    expect(body.version).toBe("0.2.0");
+    expect(body.version).toBe("0.3.1");
     expect(body.hand).toHaveLength(5);
     expect(typeof body.rank).toBe("string");
     expect(body.damage).toBeGreaterThan(0);

@@ -8,7 +8,7 @@ export const engineRoutes: FastifyPluginAsync = async (app) => {
     const score = scoreHand(result, { weakSuit: "spades" });
 
     return {
-      version: "0.2.0",
+      version: "0.3.1",
       hand: hand.map((card) => ({
         id: card.id,
         rank: card.rank,

@@ -26,7 +26,7 @@ Current scope: health check, engine smoke endpoint, and a deterministic run demo
 ## Engine dependency
 
 ```json
-"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.2.0"
+"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.3.1"
 ```
 
 The API replays runs with the same engine the client uses.

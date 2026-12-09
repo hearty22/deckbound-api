@@ -32,7 +32,7 @@
     "@fastify/cors": "^11.4.3",
     "@fastify/jwt": "^10.2.9",
     "@fastify/rate-limit": "^11.3.0",
-    "@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.2.0",
+    "@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.3.1",
     "fastify": "^5.12.8"
   },
   "devDependencies": {
