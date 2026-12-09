@@ -14,6 +14,7 @@ export const leaderboardRoutes: FastifyPluginAsync = async (app) => {
         nickname: players.nickname,
         score: runs.score,
         status: runs.status,
+        act: runs.act,
         roomsCleared: runs.roomsCleared,
         deckSize: runs.deckSize,
         relics: runs.relics,
@@ -22,7 +23,7 @@ export const leaderboardRoutes: FastifyPluginAsync = async (app) => {
       .from(runs)
       .innerJoin(players, eq(runs.playerId, players.id))
       .where(eq(runs.engineVersion, ENGINE_VERSION))
-      .orderBy(desc(runs.score), asc(runs.createdAt))
+      .orderBy(desc(runs.act), desc(runs.score), asc(runs.createdAt))
       .limit(20);
 
     return {

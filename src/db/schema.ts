@@ -31,6 +31,7 @@ export const runs = pgTable(
     engineVersion: varchar("engine_version", { length: 16 }).notNull(),
     score: integer("score").notNull(),
     status: varchar("status", { length: 16 }).notNull(),
+    act: integer("act").notNull().default(1),
     totalChipsEarned: integer("total_chips_earned").notNull(),
     deckSize: integer("deck_size").notNull(),
     roomsCleared: integer("rooms_cleared").notNull(),

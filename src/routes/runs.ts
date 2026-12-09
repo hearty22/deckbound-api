@@ -42,6 +42,7 @@ export const submitRunRoutes: FastifyPluginAsync = async (app) => {
         engineVersion: log.engineVersion,
         score: result.score,
         status: result.status,
+        act: result.act,
         totalChipsEarned: result.totalChipsEarned,
         deckSize: result.deckSize,
         roomsCleared: result.roomsCleared,

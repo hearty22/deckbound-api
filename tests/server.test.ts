@@ -75,7 +75,7 @@ describe("GET /api/run", () => {
     };
     expect(body.summary.status).toBe("active");
     expect(body.summary.roomName).toBe("Lobby");
-    expect(body.summary.deckSize).toBe(20);
+    expect(body.summary.deckSize).toBe(24);
     expect(body.enemy.id).toBe("intern");
     expect(body.hand).toHaveLength(5);
   });

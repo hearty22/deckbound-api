@@ -7,6 +7,7 @@ import {
   getEvent,
   getNextRooms,
   playRunHand,
+  retreatRun,
   startRoom,
   buyShopItem,
   claimReward,
@@ -70,6 +71,11 @@ export function recordAutoRun(seed: string, maxSteps = 300): { log: RunLog; run:
     }
 
     if (run.currentCombat) {
+      if (run.rooms[run.roomIndex]?.type === "boss") {
+        actions.push({ type: "retreat" });
+        run = retreatRun(run);
+        continue;
+      }
       const cardIds = run.currentCombat.hand.map((card) => card.id);
       actions.push({ type: "play", cardIds });
       run = playRunHand(run, cardIds);
