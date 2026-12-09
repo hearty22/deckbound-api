@@ -185,8 +185,8 @@ importers:
         specifier: ^11.3.0
         version: 11.3.0
       '@hearty22/deckbound-engine':
-        specifier: github:hearty22/deckbound-engine#v0.4.0
-        version: https://codeload.github.com/hearty22/deckbound-engine/tar.gz/c7e295e361ebe67bb12e019dfbdd1099a8fd57cf
+        specifier: github:hearty22/deckbound-engine#v0.5.1
+        version: https://codeload.github.com/hearty22/deckbound-engine/tar.gz/2ed1016200dbed34abe31f843ac1d666260a6777
       dotenv:
         specifier: ^18.0.10
         version: 18.0.10
@@ -772,9 +772,9 @@ packages:
   '@fastify/rate-limit@11.3.0':
     resolution: {integrity: sha512-n+gmOdTRReRA+UGI/cPAvG4bW4FCDLofInXNkTX42/rkMPy/8ii8LsLWHUU1KC+jJRdBtOD9Zs+Js8168eS/4A==}
 
-  '@hearty22/deckbound-engine@https://codeload.github.com/hearty22/deckbound-engine/tar.gz/c7e295e361ebe67bb12e019dfbdd1099a8fd57cf':
-    resolution: {gitHosted: true, integrity: sha512-MJ03lSBd7OnMVvkQkO/Gj1JqW2/9jMVKq5PmxpCS2KQW5J8YXtJfVwI2+sxVnzbMEG74srCtVO2ImCm7IyZrIw==, tarball: https://codeload.github.com/hearty22/deckbound-engine/tar.gz/c7e295e361ebe67bb12e019dfbdd1099a8fd57cf}
-    version: 0.4.0
+  '@hearty22/deckbound-engine@https://codeload.github.com/hearty22/deckbound-engine/tar.gz/2ed1016200dbed34abe31f843ac1d666260a6777':
+    resolution: {gitHosted: true, integrity: sha512-kDQb7IN3uTUPjIY0HuDHBUBuVi0WxNRSoptyY2dW2BVyH849ZJn6Lm3Dp4ZxosQhcirePkGObfF03qUrCDbbNg==, tarball: https://codeload.github.com/hearty22/deckbound-engine/tar.gz/2ed1016200dbed34abe31f843ac1d666260a6777}
+    version: 0.5.1
     engines: {node: '>=22'}
 
   '@humanfs/core@0.19.2':
@@ -2503,7 +2503,7 @@ snapshots:
       ip-address: 10.7.7
       toad-cache: 3.7.4
 
-  '@hearty22/deckbound-engine@https://codeload.github.com/hearty22/deckbound-engine/tar.gz/c7e295e361ebe67bb12e019dfbdd1099a8fd57cf': {}
+  '@hearty22/deckbound-engine@https://codeload.github.com/hearty22/deckbound-engine/tar.gz/2ed1016200dbed34abe31f843ac1d666260a6777': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

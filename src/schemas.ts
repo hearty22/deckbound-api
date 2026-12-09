@@ -2,11 +2,13 @@ import { z } from "zod";
 
 const runActionSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("enter") }),
+  z.object({ type: z.literal("choose"), roomId: z.string().min(1) }),
   z.object({ type: z.literal("play"), cardIds: z.array(z.string().min(1)).min(1).max(5) }),
   z.object({ type: z.literal("discard"), cardIds: z.array(z.string().min(1)).min(1).max(5) }),
   z.object({ type: z.literal("retreat") }),
   z.object({ type: z.literal("buy"), itemId: z.string().min(1) }),
   z.object({ type: z.literal("rest") }),
+  z.object({ type: z.literal("event"), optionId: z.string().min(1) }),
   z.object({ type: z.literal("claim"), rewardId: z.string().min(1) }),
   z.object({ type: z.literal("skip") }),
   z.object({ type: z.literal("advance") }),

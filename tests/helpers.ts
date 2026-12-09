@@ -1,7 +1,11 @@
 import {
   advanceRoom,
+  chooseEventOption,
+  chooseRoom,
   createRun,
   ENGINE_VERSION,
+  getEvent,
+  getNextRooms,
   playRunHand,
   startRoom,
   buyShopItem,
@@ -17,6 +21,29 @@ export function recordAutoRun(seed: string, maxSteps = 300): { log: RunLog; run:
   const actions: RunAction[] = [];
 
   for (let step = 0; step < maxSteps && run.status === "active"; step += 1) {
+    if (run.pendingChoice) {
+      const nextRoom = getNextRooms(run)[0]!;
+      actions.push({ type: "choose", roomId: nextRoom.id });
+      run = chooseRoom(run, nextRoom.id);
+      continue;
+    }
+
+    if (run.currentEvent) {
+      if (!run.currentEvent.resolved) {
+        const event = getEvent(run.currentEvent.eventId);
+        const option =
+          event.options.find(
+            (candidate) => candidate.requiresChips === undefined || run.chips >= candidate.requiresChips,
+          ) ?? event.options[0]!;
+        actions.push({ type: "event", optionId: option.id });
+        run = chooseEventOption(run, option.id);
+      } else {
+        actions.push({ type: "advance" });
+        run = advanceRoom(run);
+      }
+      continue;
+    }
+
     if (run.pendingReward) {
       const rewardId = run.pendingReward[0]!.id;
       actions.push({ type: "claim", rewardId });

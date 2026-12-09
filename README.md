@@ -30,7 +30,7 @@ The API owns sessions, run submission, replay validation, and the leaderboard. I
 ## Engine dependency
 
 ```json
-"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.4.0"
+"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.5.1"
 ```
 
 ## Database
@@ -93,8 +93,12 @@ The tests need a Postgres database. CI starts one as a service and runs the migr
   "log": {
     "version": 1,
     "seed": "run-...",
-    "engineVersion": "0.4.0",
-    "actions": [{ "type": "enter" }]
+    "engineVersion": "0.5.1",
+    "actions": [
+      { "type": "enter" },
+      { "type": "choose", "roomId": "r2c1" },
+      { "type": "event", "optionId": "accept" }
+    ]
   },
   "score": 351
 }
