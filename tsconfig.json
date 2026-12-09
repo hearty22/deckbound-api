@@ -13,5 +13,5 @@
     "types": ["node"],
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["src", "api", "tests", "tsup.config.ts"]
+  "include": ["src", "api", "tests", "tsup.config.ts", "drizzle.config.ts"]
 }

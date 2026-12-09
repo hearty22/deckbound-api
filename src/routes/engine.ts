@@ -1,4 +1,10 @@
-import { createRng, createStarterDeck, evaluateHand, scoreHand } from "@hearty22/deckbound-engine";
+import {
+  createRng,
+  createStarterDeck,
+  ENGINE_VERSION,
+  evaluateHand,
+  scoreHand,
+} from "@hearty22/deckbound-engine";
 import type { FastifyPluginAsync } from "fastify";
 
 export const engineRoutes: FastifyPluginAsync = async (app) => {
@@ -8,7 +14,7 @@ export const engineRoutes: FastifyPluginAsync = async (app) => {
     const score = scoreHand(result, { weakSuit: "spades" });
 
     return {
-      version: "0.3.1",
+      version: ENGINE_VERSION,
       hand: hand.map((card) => ({
         id: card.id,
         rank: card.rank,

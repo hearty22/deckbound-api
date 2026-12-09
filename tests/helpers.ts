@@ -1,0 +1,76 @@
+import {
+  advanceRoom,
+  createRun,
+  ENGINE_VERSION,
+  playRunHand,
+  startRoom,
+  buyShopItem,
+  claimReward,
+  useRest,
+  type RunAction,
+  type RunLog,
+  type RunState,
+} from "@hearty22/deckbound-engine";
+
+export function recordAutoRun(seed: string, maxSteps = 300): { log: RunLog; run: RunState } {
+  let run = createRun({ seed });
+  const actions: RunAction[] = [];
+
+  for (let step = 0; step < maxSteps && run.status === "active"; step += 1) {
+    if (run.pendingReward) {
+      const rewardId = run.pendingReward[0]!.id;
+      actions.push({ type: "claim", rewardId });
+      run = claimReward(run, rewardId);
+      continue;
+    }
+
+    if (run.shop) {
+      const affordable = run.shop.find((item) => !item.sold && item.price <= run.chips);
+      if (affordable) {
+        actions.push({ type: "buy", itemId: affordable.id });
+        run = buyShopItem(run, affordable.id);
+      } else {
+        actions.push({ type: "advance" });
+        run = advanceRoom(run);
+      }
+      continue;
+    }
+
+    if (!run.roomEntered) {
+      actions.push({ type: "enter" });
+      run = startRoom(run);
+      continue;
+    }
+
+    if (run.currentCombat) {
+      const cardIds = run.currentCombat.hand.map((card) => card.id);
+      actions.push({ type: "play", cardIds });
+      run = playRunHand(run, cardIds);
+      continue;
+    }
+
+    if (run.rooms[run.roomIndex]?.type === "rest") {
+      if (!run.restUsed) {
+        actions.push({ type: "rest" });
+        run = useRest(run);
+      } else {
+        actions.push({ type: "advance" });
+        run = advanceRoom(run);
+      }
+      continue;
+    }
+
+    actions.push({ type: "advance" });
+    run = advanceRoom(run);
+  }
+
+  return {
+    log: {
+      version: 1,
+      seed,
+      engineVersion: ENGINE_VERSION,
+      actions,
+    },
+    run,
+  };
+}

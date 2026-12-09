@@ -4,38 +4,68 @@
 
 Fastify + TypeScript API for **Deckbound**, the poker roguelite where the deck is your life.
 
-Current scope: health check, engine smoke endpoint, and a deterministic run demo. Sessions, run submission, replay validation, and leaderboard come next.
+The API owns sessions, run submission, replay validation, and the leaderboard. It never trusts the score sent by the client: it replays the run log with the same engine version and rejects any mismatch.
 
 ## Endpoints
 
-| Method | Path          | Description                                           |
-| ------ | ------------- | ----------------------------------------------------- |
-| GET    | `/api/health` | Service status                                        |
-| GET    | `/api/engine` | Evaluates a deterministic hand with the shared engine |
-| GET    | `/api/run`    | Starts a deterministic run and returns the first hand |
+| Method | Path               | Description                                           |
+| ------ | ------------------ | ----------------------------------------------------- |
+| GET    | `/api/health`      | Service and database status                           |
+| GET    | `/api/engine`      | Evaluates a deterministic hand with the shared engine |
+| GET    | `/api/run`         | Starts a deterministic run and returns the first hand |
+| POST   | `/api/session`     | Creates or reuses a player and returns a JWT          |
+| POST   | `/api/runs`        | Submits a finished run for replay and storage         |
+| GET    | `/api/leaderboard` | Top 20 runs for the current engine version            |
 
 ## Stack
 
 - Fastify 5
 - TypeScript
 - `@fastify/cors`, `@fastify/jwt`, `@fastify/rate-limit`
-- Drizzle + Neon Postgres (phase 5)
+- Drizzle ORM + Postgres (Neon in production)
+- Zod validation
 - Vercel serverless for production
-- Docker for staging and self-hosting (phase 7)
+- Docker for local Postgres and staging
 
 ## Engine dependency
 
 ```json
-"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.3.1"
+"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.4.0"
 ```
 
-The API replays runs with the same engine the client uses.
+## Database
+
+Local development uses Docker:
+
+```bash
+docker run -d --name deckbound-postgres \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=deckbound \
+  -e POSTGRES_DB=deckbound \
+  -p 55432:5432 \
+  postgres:16
+```
+
+`.env`:
+
+```bash
+DATABASE_URL=postgres://postgres:deckbound@localhost:55432/deckbound
+JWT_SECRET=local-dev-secret-change-me
+CORS_ORIGIN=http://localhost:5173,http://localhost:4175,https://deckbound-game.netlify.app
+```
+
+Apply migrations:
+
+```bash
+pnpm db:migrate
+```
 
 ## Development
 
 ```bash
 pnpm install
 cp .env.example .env
+pnpm db:migrate
 pnpm dev
 ```
 
@@ -47,17 +77,43 @@ The API listens on `http://localhost:3001`.
 pnpm format:check
 pnpm typecheck
 pnpm lint
+pnpm db:migrate
 pnpm test
 pnpm build
 ```
 
+The tests need a Postgres database. CI starts one as a service and runs the migrations before the suite.
+
+## Replay validation
+
+`POST /api/runs` receives:
+
+```json
+{
+  "log": {
+    "version": 1,
+    "seed": "run-...",
+    "engineVersion": "0.4.0",
+    "actions": [{ "type": "enter" }]
+  },
+  "score": 351
+}
+```
+
+The API:
+
+1. Checks the engine version.
+2. Runs `replayRun(log)` with the shared engine.
+3. Rejects active runs, invalid logs, and score mismatches.
+4. Stores the run once per player and seed.
+
 ## Deploy
 
-Vercel detects the `api/[...path].ts` function and wraps the Fastify instance. Required environment variables:
+Vercel detects `api/[...path].ts` and wraps the Fastify instance. Required environment variables:
 
-- `CORS_ORIGIN`: the Netlify site URL.
+- `DATABASE_URL`: Neon pooled connection string.
 - `JWT_SECRET`: a long random string.
-- `DATABASE_URL`: Neon connection string (phase 5).
+- `CORS_ORIGIN`: comma-separated allowed origins.
 
 ## Documentación
 
