@@ -30,7 +30,7 @@ The API owns sessions, run submission, replay validation, and the leaderboard. I
 ## Engine dependency
 
 ```json
-"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.7.0"
+"@hearty22/deckbound-engine": "github:hearty22/deckbound-engine#v0.8.0"
 ```
 
 ## Database
