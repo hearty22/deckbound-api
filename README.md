@@ -8,14 +8,14 @@ The API owns sessions, run submission, replay validation, and the leaderboard. I
 
 ## Endpoints
 
-| Method | Path               | Description                                           |
-| ------ | ------------------ | ----------------------------------------------------- |
-| GET    | `/api/health`      | Service and database status                           |
+| Method | Path               | Description                                                 |
+| ------ | ------------------ | ----------------------------------------------------------- |
+| GET    | `/api/health`      | Service and database status                                 |
 | GET    | `/api/engine`      | Deals a deterministic blackjack hand with the shared engine |
-| GET    | `/api/run`         | Starts a deterministic run and returns the first hand |
-| POST   | `/api/session`     | Creates or reuses a player and returns a JWT          |
-| POST   | `/api/runs`        | Submits a finished run for replay and storage         |
-| GET    | `/api/leaderboard` | Top 20 runs for the current engine version            |
+| GET    | `/api/run`         | Starts a deterministic run and returns the first hand       |
+| POST   | `/api/session`     | Creates or reuses a player and returns a JWT                |
+| POST   | `/api/runs`        | Submits a finished run for replay and storage               |
+| GET    | `/api/leaderboard` | Top 20 runs for the current engine version                  |
 
 ## Stack
 

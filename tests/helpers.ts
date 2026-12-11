@@ -37,7 +37,8 @@ export function recordAutoRun(seed: string, maxSteps = 300): { log: RunLog; run:
         const event = getEvent(run.currentEvent.eventId);
         const option =
           event.options.find(
-            (candidate) => candidate.requiresChips === undefined || run.chips >= candidate.requiresChips,
+            (candidate) =>
+              candidate.requiresChips === undefined || run.chips >= candidate.requiresChips,
           ) ?? event.options[0]!;
         actions.push({ type: "event", optionId: option.id });
         run = chooseEventOption(run, option.id);

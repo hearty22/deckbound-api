@@ -177,7 +177,12 @@ describe("POST /api/runs", () => {
           version: 1,
           seed: "invalid-api-run",
           engineVersion: ENGINE_VERSION,
-          actions: [{ type: "enter" }, { type: "mulligan" }, { type: "mulligan" }, { type: "mulligan" }],
+          actions: [
+            { type: "enter" },
+            { type: "mulligan" },
+            { type: "mulligan" },
+            { type: "mulligan" },
+          ],
         },
         score: 1,
       },
